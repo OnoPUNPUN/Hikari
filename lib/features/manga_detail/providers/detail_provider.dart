@@ -4,23 +4,19 @@ import '../../../core/models/chapter.dart';
 import '../../../core/services/api_service.dart';
 import '../../../core/providers/api_provider.dart';
 
-/// Helper function to process chapters: remove duplicates, filter English-only, sort, handle nulls
 List<Chapter> _processChapters(List<Chapter> chapters) {
   print('Processing ${chapters.length} raw chapters');
 
-  // Filter English-only chapters and handle null values
   final filteredChapters = chapters
       .where((chapter) => chapter.translatedLanguage == 'en')
       .where((chapter) => chapter.chapter.isNotEmpty)
-      .where((chapter) => chapter.id.isNotEmpty) // Ensure valid ID
+      .where((chapter) => chapter.id.isNotEmpty)
       .toList();
 
   print('After filtering: ${filteredChapters.length} chapters');
 
-  // Remove duplicates based on chapter ID and chapter number
   final uniqueChapters = <String, Chapter>{};
   for (final chapter in filteredChapters) {
-    // Use a composite key to avoid duplicates with same chapter number
     final key = '${chapter.volume ?? '0'}_${chapter.chapter}';
     if (!uniqueChapters.containsKey(key)) {
       uniqueChapters[key] = chapter;
@@ -29,19 +25,15 @@ List<Chapter> _processChapters(List<Chapter> chapters) {
 
   print('After removing duplicates: ${uniqueChapters.length} chapters');
 
-  // Sort by volume and chapter number (ascending order - first to last)
   final sortedChapters = uniqueChapters.values.toList();
   sortedChapters.sort((a, b) {
-    // Handle null volumes by treating them as volume 0
     final volumeA = a.volume != null ? double.tryParse(a.volume!) ?? 0.0 : 0.0;
     final volumeB = b.volume != null ? double.tryParse(b.volume!) ?? 0.0 : 0.0;
 
-    // First sort by volume
     if (volumeA != volumeB) {
       return volumeA.compareTo(volumeB);
     }
 
-    // If volumes are equal, sort by chapter number
     final chapterA = double.tryParse(a.chapter) ?? 0.0;
     final chapterB = double.tryParse(b.chapter) ?? 0.0;
     return chapterA.compareTo(chapterB);

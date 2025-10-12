@@ -29,9 +29,7 @@ class StorageService {
         favourites.add(manga);
         await _saveFavourites(favourites);
       }
-    } catch (e) {
-      // Handle error silently
-    }
+    } catch (e) {}
   }
 
   Future<void> removeFavourite(String mangaId) async {
@@ -39,9 +37,7 @@ class StorageService {
       final favourites = await getFavourites();
       favourites.removeWhere((fav) => fav.id == mangaId);
       await _saveFavourites(favourites);
-    } catch (e) {
-      // Handle error silently
-    }
+    } catch (e) {}
   }
 
   Future<bool> isFavourite(String mangaId) async {
@@ -61,17 +57,14 @@ class StorageService {
     await prefs.setStringList(_favouritesKey, favouritesJson);
   }
 
-  /// Helper method to save favorites
   Future<void> saveFavorites(List<Manga> favourites) async {
     await _saveFavourites(favourites);
   }
 
-  /// Helper method to load favorites
   Future<List<Manga>> loadFavorites() async {
     return await getFavourites();
   }
 
-  /// Helper method to toggle favorite status
   Future<void> toggleFavorite(Manga manga) async {
     final isCurrentlyFavorite = await isFavourite(manga.id);
     if (isCurrentlyFavorite) {
@@ -95,9 +88,7 @@ class StorageService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt(_themeModeKey, themeMode.index);
-    } catch (e) {
-      // Handle error silently
-    }
+    } catch (e) {}
   }
 
   Future<ReadingMode> getReadingMode() async {
@@ -114,8 +105,6 @@ class StorageService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt(_readingModeKey, readingMode.index);
-    } catch (e) {
-      // Handle error silently
-    }
+    } catch (e) {}
   }
 }

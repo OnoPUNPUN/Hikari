@@ -36,7 +36,7 @@ final themeDataProvider = Provider<ThemeData>((ref) {
     case AppThemeMode.dark:
       return AppThemes.darkTheme;
     case AppThemeMode.system:
-      return AppThemes.darkTheme; // Default to dark theme
+      return AppThemes.darkTheme;
   }
 });
 

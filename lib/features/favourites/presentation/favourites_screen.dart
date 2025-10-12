@@ -44,7 +44,6 @@ class FavouritesScreen extends ConsumerWidget {
   ) {
     return RefreshIndicator(
       onRefresh: () async {
-        // Refresh favourites from storage
         ref.invalidate(favouritesProvider);
       },
       child: ListView.builder(

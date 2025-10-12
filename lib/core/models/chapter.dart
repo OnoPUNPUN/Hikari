@@ -69,12 +69,10 @@ class Chapter {
   }
 
   String get displayTitle {
-    // Format: "Vol.1 Ch.3 - Chapter Name" or "Ch.1 - Chapter Name"
     final volumeText = volume != null ? 'Vol.$volume ' : '';
     final chapterText = 'Ch.$chapter';
     final baseTitle = '$volumeText$chapterText';
 
-    // If there's a meaningful chapter title, add it
     if (title.isNotEmpty && title != 'Chapter $chapter') {
       return '$baseTitle - $title';
     }

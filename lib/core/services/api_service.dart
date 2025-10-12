@@ -85,7 +85,7 @@ class ApiService {
 
   Future<ApiResponse<Chapter>> getMangaChapters({
     required String mangaId,
-    int limit = 500, // Increased limit to get more chapters
+    int limit = 500,
     int offset = 0,
     String language = 'en',
   }) async {
@@ -110,7 +110,6 @@ class ApiService {
         (json) => Chapter.fromJson(json),
       );
     } catch (e) {
-      print('Error loading chapters for manga $mangaId: $e');
       throw Exception('Failed to get chapters: $e');
     }
   }

@@ -22,13 +22,10 @@ class Manga {
   });
 
   factory Manga.fromJson(Map<String, dynamic> json) {
-    // Check if this is a saved favorite (flat structure) or MangaDx API response
     if (json.containsKey('title') && !json.containsKey('attributes')) {
-      // This is a saved favorite with flat structure
       return Manga.fromSavedJson(json);
     }
 
-    // This is a MangaDx API response
     final attributes = json['attributes'] ?? {};
     final relationships = json['relationships'] ?? [];
 
@@ -36,7 +33,6 @@ class Manga {
     String? author;
     String? artist;
 
-    // Extract cover URL from relationships
     for (var rel in relationships) {
       if (rel['type'] == 'cover_art') {
         final fileName = rel['attributes']?['fileName'];
@@ -81,7 +77,6 @@ class Manga {
     );
   }
 
-  /// Factory method for deserializing saved favorites (flat JSON structure)
   factory Manga.fromSavedJson(Map<String, dynamic> json) {
     return Manga(
       id: json['id'] ?? '',

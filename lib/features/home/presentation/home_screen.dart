@@ -210,7 +210,6 @@ class _MangaCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Cover image with fixed width to prevent overflow
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: SizedBox(
@@ -221,24 +220,29 @@ class _MangaCard extends StatelessWidget {
                           imageUrl: manga.coverUrl!,
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
-                            color: Theme.of(context).colorScheme.surfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
                             child: const Center(
                               child: CircularProgressIndicator(),
                             ),
                           ),
                           errorWidget: (context, url, error) => Container(
-                            color: Theme.of(context).colorScheme.surfaceVariant,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
                             child: const Icon(Icons.image_not_supported),
                           ),
                         )
                       : Container(
-                          color: Theme.of(context).colorScheme.surfaceVariant,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest,
                           child: const Icon(Icons.image_not_supported),
                         ),
                 ),
               ),
               const SizedBox(width: 12),
-              // Manga details
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,7 +276,6 @@ class _MangaCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                     ],
-                    // Tags
                     if (manga.tags.isNotEmpty) ...[
                       Wrap(
                         spacing: 4,
@@ -305,7 +308,6 @@ class _MangaCard extends StatelessWidget {
                   ],
                 ),
               ),
-              // Favourite button
               IconButton(
                 onPressed: onFavouriteToggle,
                 icon: Icon(

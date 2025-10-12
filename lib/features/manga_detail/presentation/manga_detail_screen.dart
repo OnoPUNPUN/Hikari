@@ -47,16 +47,16 @@ class MangaDetailScreen extends ConsumerWidget {
                 imageUrl: manga.coverUrl!,
                 fit: BoxFit.cover,
                 placeholder: (context, url) => Container(
-                  color: Theme.of(context).colorScheme.surfaceVariant,
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   child: const Center(child: CircularProgressIndicator()),
                 ),
                 errorWidget: (context, url, error) => Container(
-                  color: Theme.of(context).colorScheme.surfaceVariant,
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   child: const Icon(Icons.image_not_supported, size: 64),
                 ),
               )
             : Container(
-                color: Theme.of(context).colorScheme.surfaceVariant,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 child: const Icon(Icons.image_not_supported, size: 64),
               ),
       ),

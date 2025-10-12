@@ -92,7 +92,7 @@ class SettingsScreen extends ConsumerWidget {
                 },
                 contentPadding: EdgeInsets.zero,
               );
-            }).toList(),
+            }),
           ],
         ),
       ),
@@ -141,7 +141,7 @@ class SettingsScreen extends ConsumerWidget {
                 },
                 contentPadding: EdgeInsets.zero,
               );
-            }).toList(),
+            }),
           ],
         ),
       ),
@@ -261,7 +261,6 @@ class SettingsScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () {
-              // Clear all favourites
               final favourites = ref.read(favouritesProvider);
               for (final manga in favourites) {
                 ref.read(favouritesProvider.notifier).removeFavourite(manga.id);
